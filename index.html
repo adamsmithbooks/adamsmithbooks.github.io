@@ -145,6 +145,27 @@ nav a:hover{color:var(--blue)}
 /* sample */
 .sample{background:#fff;border-block:1px solid var(--line)}
 .sample .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
+/* sample viewer */
+.sample .wrap{display:block}
+.sh{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px 24px}
+.chip.soon{opacity:.5;pointer-events:none}
+.chip small{font-weight:500;color:var(--grey);font-size:12px}
+.viewer{margin-top:28px;background:#E9E6DE;border-radius:16px;padding:22px 0 16px}
+.track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 22px 10px;scroll-padding:0 22px;outline:none}
+.track::-webkit-scrollbar{height:6px}.track::-webkit-scrollbar-thumb{background:#c9c4b8;border-radius:3px}
+.pg{flex:0 0 calc((100% - 14px)/2);scroll-snap-align:start;min-width:0;cursor:zoom-in;border:0;padding:0;background:none}
+.pg img{width:100%;aspect-ratio:840/1191;object-fit:cover;border-radius:4px;box-shadow:0 10px 24px -12px rgba(28,37,51,.45);background:#fff}
+@media(min-width:1000px){.pg{flex-basis:calc((100% - 42px)/4)}}
+@media(max-width:600px){.pg{flex-basis:82%}}
+.vctl{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:8px;font-weight:600;color:var(--grey);flex-wrap:wrap}
+.nav{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;font:400 26px/1 Inter;color:var(--ink);cursor:pointer}
+.vctl .pdf{font-size:14px;font-weight:600;margin-left:8px}
+.lb{position:fixed;inset:0;background:rgba(20,24,32,.9);display:none;align-items:center;justify-content:center;z-index:60;padding:16px}
+.lb.open{display:flex}
+.lb img{max-height:94vh;max-width:min(92vw,680px);border-radius:4px;background:#fff}
+.lb .close{position:absolute;top:10px;right:14px;width:44px;height:44px;border:0;background:none;color:#fff;font-size:34px;cursor:pointer}
+.lb .lp{position:absolute;left:12px}.lb .ln{position:absolute;right:12px}
+@media(max-width:600px){.sample .langs{flex-direction:row!important;gap:8px}.sample .chip{min-height:40px;font-size:14px;padding:0 12px 0 8px;gap:7px}.sample .chip small{font-size:11px}}
 /* about */
 .about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:center}
 .about img{border-radius:12px;aspect-ratio:4/5;object-fit:cover}
@@ -272,10 +293,16 @@ footer{border-top:1px solid var(--line);padding:40px 0;font-size:15px;color:var(
 
   <section class="band sample" id="sample">
     <div class="wrap">
-      <div><p class="eyebrow">НЕ УВЕРЕН?</p><h2>Начни с пробной главы</h2><p class="lead" style="margin-top:10px">Посмотри, как устроены уроки, до покупки. Бесплатно.</p></div>
-      <div class="langs" id="sampleLinks"></div>
+      <div class="sh"><div><p class="eyebrow">ЗАГЛЯНИ В УЧЕБНИК</p><h2>Полистай пробный урок</h2><p class="lead" style="margin-top:10px">Урок 1 целиком — диалог, слова, правила, ловушки для русскоговорящих, упражнения и ответы. Бесплатно и без регистрации.</p></div>
+      <div class="langs" id="sampleLinks"></div></div>
+      <div class="viewer" id="viewer">
+        <div class="track" id="track" tabindex="0" aria-label="Страницы пробного урока"></div>
+        <div class="vctl"><button type="button" class="nav" id="vPrev" aria-label="Назад">‹</button><span id="vCount">1 / 18</span><button type="button" class="nav" id="vNext" aria-label="Вперёд">›</button>
+        <a class="pdf" id="vPdf" href="sample/de/nemeckij-urok-1.pdf" target="_blank" rel="noopener">Открыть PDF</a></div>
+      </div>
     </div>
   </section>
+  <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Страница урока"><button type="button" class="close" id="lbClose" aria-label="Закрыть">×</button><button type="button" class="nav lp" id="lbPrev" aria-label="Назад">‹</button><img id="lbImg" alt=""><button type="button" class="nav ln" id="lbNext" aria-label="Вперёд">›</button></div>
 
   <section class="band" id="about">
     <div class="wrap about">
@@ -349,7 +376,8 @@ const CONFIG={
   social:{readers:null,rating:null},             // напр. readers:'350+', rating:'4.8' — из реальных продаж и оценок
   reviews:{de:null,en:null,es:null,fr:null},     // число реальных отзывов на книгу
   legal:{offer:'offer.html',privacy:'privacy.html',refund:'offer.html#refund'},
-  sample:{de:'#',en:'#',es:'#',fr:'#'}           // ссылки на пробные главы
+  sampleDefault:'de',
+  sample:{de:{dir:'sample/de/',pages:18,pdf:'sample/de/nemeckij-urok-1.pdf'},en:null,es:null,fr:null} // пробные уроки: папка с p01.jpg…, число страниц, PDF
 };
 const LANGS=[
   {id:'de',name:'Немецкий',dat:'немецкому',flag:'linear-gradient(#000 33.3%,#d00 0 66.6%,#ffce00 0)',
@@ -393,7 +421,25 @@ const flag=l=>l.id==='en'?US_FLAG:`<span class="flag" style="background:${l.flag
  document.getElementById('stats').innerHTML=st.slice(0,3).map(x=>`<div><b class="${x[2]||''}">${x[0]}</b><span>${x[1]}</span></div>`).join('')+(demo?'<p class="demo">Демо-цифры для теста макета — заменить на реальные перед запуском</p>':'');
  }
 document.getElementById('langChips').innerHTML=LANGS.map(l=>`<a class="chip" href="#${l.id}" data-l="${l.id}">${flag(l)}${l.name}</a>`).join('');
-document.getElementById('sampleLinks').innerHTML=LANGS.map(l=>`<a class="chip" href="${CONFIG.sample[l.id]}" target="_blank" rel="noopener">${flag(l)}${l.name}</a>`).join('');
+document.getElementById('sampleLinks').innerHTML=LANGS.map(l=>CONFIG.sample[l.id]?`<button type="button" class="chip" data-sample="${l.id}" aria-current="${l.id===CONFIG.sampleDefault}">${flag(l)}${l.name}</button>`:`<span class="chip soon">${flag(l)}${l.name} <small>скоро</small></span>`).join('');
+{const track=document.getElementById('track'),cnt=document.getElementById('vCount'),lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg');let SM=null,cur=0;
+ const loadSample=id=>{SM=CONFIG.sample[id];track.innerHTML=Array.from({length:SM.pages},(_,i)=>`<button type="button" class="pg" data-i="${i}" aria-label="Страница ${i+1}"><img src="${SM.dir}p${String(i+1).padStart(2,'0')}.jpg" alt="Страница ${i+1}" loading="lazy" width="840" height="1191"></button>`).join('');document.getElementById('vPdf').href=SM.pdf;track.scrollLeft=0;upd();document.querySelectorAll('[data-sample]').forEach(b=>b.setAttribute('aria-current',b.dataset.sample===id))};
+ const step=()=>{const p=track.querySelector('.pg');return p?p.getBoundingClientRect().width+14:300};
+ const idx=()=>Math.round(track.scrollLeft/step());
+ const go=i=>{const ps=track.querySelectorAll('.pg');i=Math.max(0,Math.min(ps.length-1,i));track.scrollTo({left:ps[i].offsetLeft-ps[0].offsetLeft,behavior:'smooth'})};
+ const upd=()=>{const i=idx();cnt.textContent=`${Math.min(i+1,SM.pages)} / ${SM.pages}`};
+ track.addEventListener('scroll',()=>requestAnimationFrame(upd));
+ document.getElementById('vPrev').onclick=()=>go(idx()-1);
+ document.getElementById('vNext').onclick=()=>go(idx()+1);
+ track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();document.getElementById('vNext').click()}if(e.key==='ArrowLeft'){e.preventDefault();document.getElementById('vPrev').click()}});
+ const show=i=>{cur=(i+SM.pages)%SM.pages;lbImg.src=`${SM.dir}p${String(cur+1).padStart(2,'0')}.jpg`;lbImg.alt=`Страница ${cur+1}`};
+ track.addEventListener('click',e=>{const b=e.target.closest('.pg');if(!b)return;show(+b.dataset.i);lb.classList.add('open');document.getElementById('lbClose').focus()});
+ document.getElementById('lbPrev').onclick=()=>show(cur-1);document.getElementById('lbNext').onclick=()=>show(cur+1);
+ const closeLb=()=>lb.classList.remove('open');document.getElementById('lbClose').onclick=closeLb;
+ lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
+ document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+ document.getElementById('sampleLinks').addEventListener('click',e=>{const b=e.target.closest('[data-sample]');if(b)loadSample(b.dataset.sample)});
+ loadSample(CONFIG.sampleDefault);}
 function renderCards(){const PR=C(),mainOff=pct(PR.main),accOff=pct(PR.accent);
 document.getElementById('catalog').innerHTML=LANGS.map(l=>`
 <article class="book" id="${l.id}">
