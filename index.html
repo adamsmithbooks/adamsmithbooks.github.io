@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Адам Смит — языковые учебники</title>
+<meta name="description" content="Учебники немецкого, английского, испанского и французского с нуля до C2 на русском. PDF и EPUB сразу на почту.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: спокойный учитель, уверенно и без пафоса
+   IDEA: страница как обложка учебника — слоновая кость, засечки, один синий акцент
+   PICTURE: портрет Адама + настоящие обложки книг с флагами
+   COLOUR and TYPE: #F8F6F1 / #1C2533 / синий #2F5487; Lora для заголовков, Inter для текста
+   LAYOUT: шапка → герой как FB-обложка → выбор языка → блоки книг → акцент → как получить → автор → вопросы */
+:root{color-scheme:light;--bg:#F8F6F1;--card:#fff;--ink:#1C2533;--grey:#59616d;--line:#DEDAD0;--blue:#2F5487;--blue-d:#24426b;--soft:#EEF2F8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--blue)}
+h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,44px)}
+h3{font-size:clamp(24px,2.6vw,30px)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding:clamp(48px,7vw,96px) 0}
+.eyebrow{font-size:14px;font-weight:600;color:var(--blue);margin:0 0 14px}
+.lead{color:var(--grey);font-size:19px;max-width:60ch;margin:16px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border-radius:10px;font:600 17px Inter,sans-serif;text-decoration:none;border:2px solid var(--blue);background:var(--blue);color:#fff;cursor:pointer;transition:background .15s}
+.btn:hover{background:var(--blue-d);border-color:var(--blue-d)}
+.btn.ghost{background:transparent;color:var(--blue)}
+.btn.ghost:hover{background:var(--soft)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #9db6dc;outline-offset:2px}
+.btn[aria-disabled=true]{opacity:.45;pointer-events:none}
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(248,246,241,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:24px;min-height:68px}
+.logo{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);line-height:1.15}
+.logo b{font:600 22px Lora,serif}.logo span{font-size:13px;color:var(--grey)}
+nav{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}
+nav a{color:var(--ink);text-decoration:none;font-size:15px;font-weight:500}
+nav a:hover{color:var(--blue)}
+.hd .btn{min-height:44px;padding:0 18px;font-size:15px}
+/* currency */
+.cur{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;flex:none}
+.cur button{min-width:44px;height:40px;border:0;background:none;font:600 16px Inter,sans-serif;color:var(--grey);cursor:pointer}
+.cur button[aria-pressed=true]{background:var(--blue);color:#fff}
+@media(max-width:900px){.cur{margin-left:auto}}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);grid-template-areas:'head photo' 'body photo';column-gap:clamp(32px,5vw,72px);row-gap:0;align-items:center;padding-block:clamp(40px,6vw,80px) clamp(36px,5vw,64px)}
+.hero h1{font-size:clamp(52px,7.4vw,92px);font-weight:500;line-height:1.02}
+.hero h1 em{display:inline-block;color:var(--blue);font-style:italic;border-bottom:4px solid var(--blue);padding-bottom:4px;margin-top:6px}
+.hero .lead{font-size:20px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.trust{display:flex;flex-wrap:wrap;gap:8px 22px;margin:26px 0 0;padding:0;list-style:none;color:var(--grey);font-size:15px}
+.trust li{display:flex;align-items:center;gap:8px}
+.trust svg{flex:none;color:var(--blue)}
+.h-head{grid-area:head;align-self:end}.h-body{grid-area:body;align-self:start}.portrait{grid-area:photo}
+.portrait figure{margin:0}
+.portrait img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;box-shadow:0 24px 50px -24px rgba(28,37,51,.45)}
+.portrait figcaption{font-size:14px;color:var(--grey);margin-top:12px}
+/* stats + medal */
+.stats{display:flex;flex-wrap:wrap;gap:14px 36px;margin:28px 0 0}
+.stats div{display:flex;flex-direction:column}
+.stats b{font:600 34px/1 Lora,serif;color:var(--ink)}
+.stats b.hl{color:var(--blue)}
+.stats .demo{flex-basis:100%;margin:-4px 0 0;font-size:13px;color:#9a6b1f}
+.stats span{font-size:14px;color:var(--grey);margin-top:6px}
+.portrait figure{position:relative}
+.medal{position:absolute;top:-16px;right:-16px;width:64px;height:64px;border-radius:16px;background:var(--blue);display:grid;place-items:center;box-shadow:0 10px 24px -10px rgba(28,37,51,.6)}
+.pchip{position:absolute;left:-18px;bottom:64px;background:#fff;border-radius:12px;padding:12px 16px;font-weight:600;font-size:15px;display:flex;align-items:center;gap:10px;box-shadow:0 14px 30px -14px rgba(28,37,51,.45)}
+.pchip i{width:10px;height:10px;border-radius:50%;background:#2e9d5b;flex:none}
+.book h3 + .desc{margin-top:10px}
+.stars{display:flex;align-items:center;gap:10px;margin-top:14px;color:var(--grey);font-size:15px}
+.stars span{color:#e0a43a;letter-spacing:2px;font-size:20px}
+.inbox{background:var(--soft);border-radius:12px;padding:18px 20px;margin-top:20px}
+.inbox b{display:block;margin-bottom:6px}
+.inbox .incl{margin-top:8px}
+.save{display:inline-block;background:var(--blue);color:#fff;font:600 13px Inter;padding:3px 10px;border-radius:999px;margin-left:8px;vertical-align:middle}
+@media(max-width:600px){.stats{gap:12px 20px}.stats b{font-size:28px}.stats span{font-size:13px}.medal{right:-8px;top:-10px;width:40px;height:40px;border-radius:11px}.medal svg{width:22px;height:22px}.pchip{left:8px;bottom:52px}}
+/* language chips */
+.langs{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chip{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 18px 0 10px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);text-decoration:none;font-weight:600;font-size:16px}
+.chip:hover,.chip[aria-current=true]{border-color:var(--blue);color:var(--blue)}
+.flag{width:30px;height:20px;border-radius:3px;flex:none;display:block;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+/* catalog */
+.catalog{display:flex;flex-direction:column;gap:28px;margin-top:36px}
+.book{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(24px,4vw,56px);background:#fff;border:1px solid var(--line);border-radius:16px;padding:clamp(22px,3.4vw,44px)}
+.book .cover{align-self:start}.book .cover img{width:100%;border-radius:6px;box-shadow:0 18px 36px -16px rgba(28,37,51,.5);transform:rotate(-2deg)}
+.book .tag{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--grey);margin-bottom:10px}
+.book p.desc{color:var(--grey);margin:12px 0 0}
+.incl{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px}
+.incl li{display:flex;gap:10px;font-size:16px;line-height:1.4}
+.incl svg{flex:none;margin-top:1px;color:var(--blue)}
+.buy{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:26px}
+.opt{border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.opt.best{border:2px solid var(--blue);background:var(--soft);position:relative}
+.opt .badge{position:absolute;top:-13px;left:16px;background:var(--blue);color:#fff;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px}
+.opt .name{font-weight:600}
+.opt .sub{font-size:14px;color:var(--grey);margin-top:-6px}
+.price{font:600 28px Lora,serif;white-space:nowrap}
+.price s{font:400 17px Inter,sans-serif;color:var(--grey);margin-left:8px}
+.opt .btn{width:100%;margin-top:auto}
+.pbox{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;background:#F3F1EB;border-radius:12px;padding:16px 20px;margin-top:22px}
+.pbox .price{font-size:40px;line-height:1;color:#1d7a45}
+.pbox s{font-size:20px;color:var(--grey)}
+.off{background:var(--blue);color:#fff;font:700 14px Inter;padding:5px 12px;border-radius:999px}
+.buy1{width:100%;margin-top:14px;min-height:58px;font-size:18px}
+.items{margin:16px 0 6px;border-top:1px solid var(--line)}
+.item{display:grid;grid-template-columns:auto 52px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.item input{width:22px;height:22px;accent-color:var(--blue)}
+.item img{width:52px;border-radius:4px;box-shadow:0 4px 10px -4px rgba(0,0,0,.4)}
+.item .t{display:block;font-weight:600;font-size:15px;line-height:1.3}.item .t .off{display:inline-block;line-height:1.3}.item > span{line-height:1.3}
+.item .d{font-size:13px;color:var(--grey);margin-top:2px;line-height:1.35}
+.item .pr{text-align:right;white-space:nowrap;font-weight:700}
+.item .pr s{display:block;font-weight:400;color:var(--grey);font-size:13px}
+.item.up{background:var(--soft);border-radius:10px;padding:14px 12px;margin:10px 0;border:1px dashed var(--blue)}
+.item.up .off{font-size:12px;padding:2px 8px;margin-left:6px;vertical-align:1px}
+.total{display:flex;justify-content:space-between;align-items:baseline;padding:10px 0 18px;font-weight:600}
+.total .price{font-size:30px;color:#1d7a45}.total .tot{display:flex;align-items:baseline;gap:10px;white-space:nowrap}.total s{color:var(--grey);font-size:17px;font-weight:400}.saved{display:block;white-space:nowrap;font-size:13px;font-weight:600;color:#1d7a45;margin-top:2px}
+.item .pr{color:#1d7a45}.item .pr s{color:var(--grey)}
+.note{font-size:14px;color:var(--grey);margin:14px 0 0;display:flex;gap:8px;align-items:center}
+/* accent */
+.acc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:36px}
+.acard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.acard img{border-radius:6px;box-shadow:0 10px 24px -14px rgba(28,37,51,.5)}
+.acard h3{font-size:21px;margin-top:6px}
+.acard .ipa{font-family:"DejaVu Sans","Segoe UI",Arial,sans-serif;color:var(--blue);font-size:18px}
+.acard p{margin:0;font-size:15px;color:var(--grey)}
+.acard .row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:auto;padding-top:8px}
+.acard .row .price{font-size:22px}
+.acard .btn{min-height:46px;font-size:15px;width:100%}.acard .pbox{margin-top:auto;padding:12px 14px;gap:4px 10px}.acard .pbox .price{font-size:28px}.acard .pbox s{font-size:15px}.acard .pbox .off{font-size:12px;padding:3px 9px}.acard .buy1{margin-top:6px}
+.offer{margin-top:28px;background:var(--blue);color:#fff;border-radius:14px;padding:22px clamp(20px,3vw,32px);display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between}
+.offer b{font:600 clamp(22px,2.4vw,28px) Lora,serif}
+.offer span{opacity:.9}
+/* steps & why */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:36px;counter-reset:s;padding:0;list-style:none}
+.steps li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px}
+.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;margin-bottom:14px}
+.steps h3,.why h3{font-size:22px}
+.steps p,.why p{margin:8px 0 0;color:var(--grey);font-size:16px}
+.why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:36px}
+.why div{border-top:2px solid var(--ink);padding-top:18px}
+/* sample */
+.sample{background:#fff;border-block:1px solid var(--line)}
+.sample .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:center}
+.about img{border-radius:12px;aspect-ratio:4/5;object-fit:cover}
+.about p{margin:16px 0 0}
+.about ul{margin:16px 0 0;padding-left:20px}
+.sign{font:italic 500 26px Lora,serif;color:var(--blue);margin-top:18px}
+/* faq */
+.faq{max-width:820px;margin-top:28px}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:20px 40px 20px 0;font-weight:600;font-size:18px;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:6px;top:14px;font:400 28px Inter;color:var(--blue)}
+details[open] summary::after{content:"–"}
+details p{margin:0 0 20px;color:var(--grey)}
+footer{border-top:1px solid var(--line);padding:40px 0;font-size:15px;color:var(--grey)}
+.ft{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between}
+.ft nav{margin:0;gap:10px 20px}
+.ft nav a{font-size:15px;color:var(--grey)}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(28,37,51,.55);display:none;align-items:center;justify-content:center;padding:18px;z-index:50}
+.modal.open{display:flex}
+.box{background:#fff;border-radius:16px;max-width:520px;width:100%;padding:28px;position:relative;max-height:92vh;overflow:auto}
+.box h3{font-size:26px;padding-right:40px}
+.close{position:absolute;top:14px;right:14px;width:44px;height:44px;border:0;background:none;font-size:28px;cursor:pointer;color:var(--grey)}
+.sum{display:flex;gap:16px;justify-content:space-between;align-items:baseline;margin:18px 0;padding:14px 0;border-block:1px solid var(--line)}
+.check{display:flex;gap:12px;align-items:flex-start;font-size:15px;color:var(--grey);margin:0 0 18px}
+.check input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--blue)}
+.box .btn{width:100%}
+.box small{display:block;margin-top:12px;color:var(--grey);font-size:12px;line-height:1.45;text-align:center}.box small a{color:var(--grey)}
+@media(max-width:900px){
+  .about{grid-template-columns:1fr}
+  .hero{grid-template-columns:minmax(0,1fr) minmax(0,40%);grid-template-areas:'head photo' 'body body';column-gap:16px;align-items:end}
+  .h-body{margin-top:8px}
+  .portrait figcaption{display:none}
+  .portrait img{border-radius:10px}
+  .hero h1{font-size:clamp(40px,11vw,64px)}
+  .hero h1 em{border-bottom-width:3px}
+  .acc{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps{grid-template-columns:1fr}
+  nav.main{display:none}
+}
+@media(max-width:700px){
+  .book{grid-template-columns:1fr}
+  .book .cover{max-width:240px}
+  .incl,.buy,.why{grid-template-columns:1fr}
+  .opt.best{margin-top:8px}
+}
+@media(max-width:420px){.acc{grid-template-columns:1fr}.hd .btn{display:none}}
+@media(max-width:600px){.item{grid-template-columns:auto minmax(0,1fr) auto;gap:10px}.item img{display:none}.box{padding:22px}.box h3{font-size:22px}.total .price{font-size:26px}.total s{font-size:15px}.total{gap:10px}
+  .item{grid-template-columns:auto 40px minmax(0,1fr) auto;gap:10px}.item img{display:block;width:40px}
+  .item .t{font-size:14px}.item .d{font-size:12px}.item.up{padding:12px 10px}.box small{font-size:11px}
+  .pbox{padding:12px 14px;gap:6px 10px}.pbox .price{font-size:30px}.pbox s{font-size:16px}.pbox .off{font-size:12px;padding:3px 9px}.pbox .sub{font-size:13px!important}
+  .buy1{font-size:16px;min-height:52px;padding:0 14px}.note{font-size:13px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hd">
+    <a class="logo" href="#top"><b>Адам Смит</b><span>языковые учебники</span></a>
+    <nav class="main" aria-label="Разделы">
+      <a href="#books">Учебники</a><a href="#accent">Акцент</a><a href="#how">Как получить</a><a href="#about">Об авторе</a><a href="#faq">Вопросы</a>
+    </nav>
+    <div class="cur" role="group" aria-label="Валюта"><button type="button" data-cur="rub">₽</button><button type="button" data-cur="eur">€</button><button type="button" data-cur="kzt">₸</button></div>
+    <a class="btn" href="#books">Выбрать книгу</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="wrap hero">
+    <div class="h-head">
+      <p class="eyebrow">ЯЗЫКОВЫЕ УЧЕБНИКИ</p>
+      <h1>Учи языки<br><em>легко</em></h1>
+    </div>
+    <div class="h-body">
+      <p class="lead">С нуля до C2. Грамматика, лексика и живая речь — шаг за шагом, простыми словами и на русском.</p>
+      <div class="cta"><a class="btn" href="#books">Выбрать учебник</a><a class="btn ghost" href="#sample">Пробная глава бесплатно</a></div>
+      <ul class="trust">
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="m4 6 8 7 8-7"/></svg>PDF и EPUB сразу на почту</li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Безопасная оплата картой</li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>Читай с телефона</li>
+      </ul>
+      <div class="stats" id="stats"></div>
+      <div class="langs" id="langChips" aria-label="Выбери язык"></div>
+    </div>
+    <div class="portrait"><figure><img src="img/adam.jpg" alt="Адам Смит, автор учебников" width="620" height="775"><span class="medal" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="9" r="6"/><path d="m8.5 13.5-1.5 8 5-3 5 3-1.5-8"/></svg></span><figcaption>Адам Смит, автор учебников. Копенгаген</figcaption></figure></div>
+  </section>
+
+  <section class="band" id="books" style="padding-top:clamp(24px,4vw,48px)">
+    <div class="wrap">
+      <p class="eyebrow">УЧЕБНИКИ</p>
+      <h2>Весь язык — в одной книге</h2>
+      <p class="lead">Один учебник ведёт от первых слов до свободной речи. Без зубрёжки и заумных терминов — для реальной жизни, а не для экзамена.</p>
+      <div class="catalog" id="catalog"></div>
+    </div>
+  </section>
+
+  <section class="band" id="accent" style="background:#fff;border-block:1px solid var(--line)">
+    <div class="wrap">
+      <p class="eyebrow">ТРЕНИРОВКА АКЦЕНТА</p>
+      <h2>Звучи как носитель</h2>
+      <p class="lead">Отдельная книга для каждого языка: звуки, ритм и интонация конкретного акцента. Транскрипция и упражнения на каждую тему.</p>
+      <div class="acc" id="accCards"></div>
+      <div class="offer"><div><b>−<span class="upoff">70</span>% на постановку акцента</b><br><span>при покупке вместе с учебником — предложим на шаге оплаты</span></div><a class="btn" style="background:#fff;color:var(--blue);border-color:#fff" href="#books">Выбрать учебник</a></div>
+    </div>
+  </section>
+
+  <section class="band" id="how">
+    <div class="wrap">
+      <p class="eyebrow">КАК ПОЛУЧИТЬ КНИГУ</p>
+      <h2>Три шага — и учебник у тебя</h2>
+      <ol class="steps">
+        <li><h3>Выбери книгу</h3><p>Учебник нужного языка. На шаге оплаты можно добавить книгу по постановке акцента со скидкой.</p></li>
+        <li><h3>Оплати картой</h3><p>Защищённая страница оплаты. Подходят карты европейских банков.</p></li>
+        <li><h3>Получи на почту</h3><p>Через пару минут придёт письмо со ссылками на PDF и EPUB. Читай на телефоне, планшете или компьютере.</p></li>
+      </ol>
+      <div class="why">
+        <div><h3>Без зубрёжки</h3><p>Правила объяснены простыми словами и на русском — без лингвистических терминов.</p></div>
+        <div><h3>Для реальной жизни</h3><p>Лексика и фразы для магазина, врача, работы и разговора с соседями.</p></div>
+        <div><h3>От A1 до C2</h3><p>Уроки выстроены по общеевропейской шкале уровней — понятно, где ты сейчас и куда дальше.</p></div>
+        <div><h3>Всегда с собой</h3><p>PDF и EPUB открываются на любом устройстве, без приложений и подписок.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band sample" id="sample">
+    <div class="wrap">
+      <div><p class="eyebrow">НЕ УВЕРЕН?</p><h2>Начни с пробной главы</h2><p class="lead" style="margin-top:10px">Посмотри, как устроены уроки, до покупки. Бесплатно.</p></div>
+      <div class="langs" id="sampleLinks"></div>
+    </div>
+  </section>
+
+  <section class="band" id="about">
+    <div class="wrap about">
+      <img src="img/adam.jpg" alt="Адам Смит" width="620" height="775" >
+      <div>
+        <p class="eyebrow">ОБ АВТОРЕ</p>
+        <h2>Привет, я Адам</h2>
+        <p>Я вырос в Дании в семье, где говорили на двух языках, поэтому с детства знаю: язык — это не правила, а привычка. Немецкий, испанский и французский я учил уже взрослым — с работой, семьёй и вечной нехваткой времени.</p>
+        <p>Большинство учебников написаны для студентов-лингвистов, которым нужно просто зубрить. Поэтому мои книги устроены по-другому:</p>
+        <ul><li>короткие уроки, которые реально пройти за вечер;</li><li>живая лексика, которая пригодится в жизни;</li><li>правила простыми словами и на русском;</li><li>упражнения с ответами и пояснениями.</li></ul>
+        <p>Я верю, что выучить язык может каждый. Нужно просто идти маленькими шагами каждый день.</p>
+        <p class="sign">Адам</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="faq" style="padding-top:0">
+    <div class="wrap">
+      <p class="eyebrow">ВОПРОСЫ</p>
+      <h2>Частые вопросы</h2>
+      <div class="faq">
+        <details><summary>Как я получу книгу?</summary><p>После оплаты на почту, указанную при оплате, придёт письмо со ссылками на PDF и EPUB. Обычно это занимает пару минут. Если письма нет — проверь папки «Спам» и «Промоакции» или напиши нам.</p></details>
+        <details><summary>Это бумажная книга?</summary><p>Нет, электронная: PDF и EPUB. Их можно читать на телефоне, планшете, компьютере и электронной читалке, а PDF — распечатать.</p></details>
+        <details><summary>Подойдёт, если я начинаю с нуля?</summary><p>Да. Учебник начинается с уровня A1 — с алфавита и первых фраз — и постепенно ведёт до C2.</p></details>
+        <details><summary>Чем книга по акценту отличается от учебника?</summary><p>Учебник — это весь язык: грамматика, лексика, упражнения. Книга по акценту — отдельный практикум по звукам, ритму и интонации конкретного акцента: американского, кастильского, хохдойча или парижского.</p></details>
+        <details><summary>Как получить скидку на книгу по акценту?</summary><p>Нажми «Купить» у нужного учебника — в окне оформления появится книга по постановке акцента этого языка со скидкой <span class="upoff">70</span>%. Если она не нужна, просто сними галочку.</p></details>
+        <details><summary>Какие способы оплаты?</summary><p>Банковские карты, в том числе выпущенные в Европе. Оплата проходит на защищённой странице платёжного сервиса.</p></details>
+        <details><summary>Можно ли вернуть деньги?</summary><p>Условия возврата — в <a href="#" data-legal="refund">политике возврата</a>.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap ft">
+    <div><b style="color:var(--ink);font-family:Lora,serif;font-size:18px">Адам Смит</b><br>Языковые учебники<br><span id="req"></span><br>Email: <span id="mail"></span> · Тел.: <span id="phone"></span></div>
+    <div style="max-width:420px"><b style="color:var(--ink)">Оплата и доставка</b><br>Оплата банковской картой через защищённый платёжный сервис. Цены указаны в рублях, при оплате в евро или тенге — по курсу платёжного сервиса. Товар — электронные книги (PDF и EPUB): отправляются на email покупателя сразу после оплаты.</div>
+    <nav aria-label="Документы"><a href="#" data-legal="offer">Публичная оферта</a><a href="#" data-legal="privacy">Политика конфиденциальности</a><a href="#" data-legal="refund">Политика возврата</a></nav>
+  </div>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="box">
+    <button class="close" id="mClose" aria-label="Закрыть">×</button>
+    <h3 id="mTitle"></h3>
+    <div class="items" id="mItems"></div>
+    <div class="total"><span>Итого<span class="saved" id="mSave"></span></span><span class="tot"><s id="mWas"></s><span class="price" id="mTotal"></span></span></div>
+    <a class="btn" id="mPay" href="#" target="_blank" rel="noopener">Перейти к оплате</a>
+    <small>Книга придёт на почту сразу после оплаты. Нажимая кнопку, ты принимаешь <a href="#" data-legal="offer">оферту</a> и соглашаешься, что после получения файлов книгу вернуть нельзя.</small>
+  </div>
+</div>
+
+<script>
+{
+/* ===== НАСТРОЙКИ: заполнить перед запуском ===== */
+const CONFIG={
+  payform:'https://YOUR-SHOP.payform.ru/',      // адрес платёжной формы
+  defaultCurrency:'rub',                         // основная валюта: rub | eur | kzt (параметр currency в ссылке на оплату — сверить с документацией)
+  successUrl:'https://YOUR-DOMAIN/thanks.html',  // страница «Спасибо»
+  pixelId:'',                                    // ID пикселя Meta
+  email:'adam.smith.books@hotmail.com',                     // почта поддержки
+  prices:{                                       // was — зачёркнутая цена, now — цена сейчас, upsellOff — скидка на вторую книгу в окне оплаты
+    rub:{main:{was:3870,now:1470},accent:{was:3870,now:1470},upsellOff:70},
+    eur:{main:{was:39.90,now:14.99},accent:{was:39.90,now:14.99},upsellOff:70},
+    kzt:{main:{was:23690,now:8990},accent:{was:23690,now:8990},upsellOff:70}
+  },
+  seller:{status:'Самозанятый',name:'Аббасов Тимур Камалович',inn:'781603837778',ogrn:'',city:'г. Санкт-Петербург',phone:'+7 995 595-85-50'}, // реквизиты для подвала — нужны для подключения приёма платежей
+  upsellChecked:true,                            // книга по акценту отмечена галочкой по умолчанию на шаге оплаты
+  pages:{de:null,en:null,es:null,fr:null},       // объём каждой книги — вписать, когда книга готова
+  // Только реальные данные. Пока null — блок не показывается.
+  social:{readers:null,rating:null},             // напр. readers:'350+', rating:'4.8' — из реальных продаж и оценок
+  reviews:{de:null,en:null,es:null,fr:null},     // число реальных отзывов на книгу
+  legal:{offer:'offer.html',privacy:'privacy.html',refund:'offer.html#refund'},
+  sample:{de:'#',en:'#',es:'#',fr:'#'}           // ссылки на пробные главы
+};
+const LANGS=[
+  {id:'de',name:'Немецкий',dat:'немецкому',flag:'linear-gradient(#000 33.3%,#d00 0 66.6%,#ffce00 0)',
+   title:'Весь немецкий — от первых слов до свободной речи',where:'для жизни и работы в Германии, Австрии и Швейцарии',
+   incl:['Полный словарный запас от A1 до C2','Падежи, артикли и порядок слов — простыми словами','Немецкий в Германии, Австрии и Швейцарии','Фразы для ведомств, врача, работы и аренды жилья','Пошаговые уроки — каждый на один вечер','Практические упражнения с ответами','Тексты для чтения на каждом уровне','Нужен сертификат? Задания в формате Goethe и telc','Без зубрёжки и заумных терминов'],
+   accent:'Хохдойч — чистый немецкий',ipa:'[ˈʃtʁaːsə]',accDesc:'Чёткое литературное произношение, которое понимают во всех немецкоязычных странах.'},
+  {id:'en',name:'Английский',dat:'английскому',flag:'repeating-linear-gradient(#b22234 0 7.7%,#fff 0 15.4%)',
+   title:'Американский английский — от нуля до свободного общения',where:'для работы, переезда и путешествий',
+   incl:['Полный словарный запас от A1 до C2','Все времена — на понятных схемах и примерах','Американская лексика и разговорные выражения','Фразовые глаголы и идиомы, которые слышишь в сериалах','Английский для работы: письма, созвоны, собеседования','Практические упражнения с ответами','Тексты для чтения на каждом уровне','Нужен сертификат? Задания в формате IELTS и TOEFL','Без зубрёжки и заумных терминов'],
+   accent:'Американский акцент',ipa:'[ˈwɑːɾɚ]',accDesc:'Мягкое «t», американское «r» и ритм речи, как в фильмах и сериалах.'},
+  {id:'es',name:'Испанский',dat:'испанскому',flag:'linear-gradient(#aa151b 25%,#f1bf00 0 75%,#aa151b 0)',
+   title:'Испанский от Мадрида до Буэнос-Айреса',where:'для переезда, путешествий и общения',
+   incl:['Полный словарный запас от A1 до C2','Ser и estar, времена и subjuntivo — простыми словами','Разница между Испанией и Латинской Америкой','Фразы для переезда, путешествий и работы','Разговорные выражения и живая речь','Практические упражнения с ответами','Тексты для чтения на каждом уровне','Нужен сертификат? Задания в формате DELE','Без зубрёжки и заумных терминов'],
+   accent:'Кастильский акцент',ipa:'[ˈθjelo]',accDesc:'Произношение Испании: звук «θ», чёткие гласные и испанская интонация.'},
+  {id:'fr',name:'Французский',dat:'французскому',flag:'linear-gradient(90deg,#002395 33.3%,#fff 0 66.6%,#ed2939 0)',
+   title:'Французский — от bonjour до свободной речи',where:'для жизни во Франции, Бельгии, Швейцарии и Канаде',
+   incl:['Полный словарный запас от A1 до C2','Артикли, времена и subjonctif — простыми словами','Правила чтения и произношения с первого урока','Франция, Бельгия, Швейцария, Квебек — в чём разница','Фразы для префектуры, врача, работы и учёбы','Практические упражнения с ответами','Тексты для чтения на каждом уровне','Нужен сертификат? Задания в формате DELF и DALF','Без зубрёжки и заумных терминов'],
+   accent:'Парижский акцент',ipa:'[paˈʁi]',accDesc:'Французское «r», носовые гласные и плавная парижская мелодика.'}
+];
+let CUR=(()=>{try{return localStorage.getItem('cur')}catch(e){return null}})()||CONFIG.defaultCurrency;
+if(!CONFIG.prices[CUR])CUR=CONFIG.defaultCurrency;
+const C=()=>CONFIG.prices[CUR];
+const INT=()=>CUR==='rub'||CUR==='kzt';
+const r2=v=>INT()?Math.round(v):Math.round(v*100)/100;
+const fmt=v=>INT()?String(Math.round(v)):v.toFixed(2);
+const pct=p=>Math.round((1-p.now/p.was)*100);
+const upPrice=p=>r2(p.was*(1-C().upsellOff/100));
+function descOf(l){const p=CONFIG.pages[l.id];return (p?`${p} страниц грамматики, лексики и живых примеров `:'Грамматика, лексика и живые примеры ')+l.where+'.';}
+function starsOf(l){const r=CONFIG.reviews[l.id];return r&&CONFIG.social.rating?`<div class="stars"><span aria-hidden="true">★★★★★</span>${CONFIG.social.rating} · ${r} отзывов</div>`:'';}
+const tick='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>';
+const eur=v=>{if(typeof v!=='number')return v;
+  if(INT())return Math.round(v).toLocaleString('ru-RU').replace(/\u00a0/g,' ')+(CUR==='rub'?' ₽':' ₸');
+  return v.toFixed(2)+' €'};
+const US_FLAG='<svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><rect y="0.000" width="30" height="1.538" fill="#b22234"/><rect y="3.077" width="30" height="1.538" fill="#b22234"/><rect y="6.154" width="30" height="1.538" fill="#b22234"/><rect y="9.231" width="30" height="1.538" fill="#b22234"/><rect y="12.308" width="30" height="1.538" fill="#b22234"/><rect y="15.385" width="30" height="1.538" fill="#b22234"/><rect y="18.462" width="30" height="1.538" fill="#b22234"/><rect width="12" height="10.769" fill="#3c3b6e"/><circle cx="1.20" cy="1.20" r=".45" fill="#fff"/><circle cx="3.60" cy="1.20" r=".45" fill="#fff"/><circle cx="6.00" cy="1.20" r=".45" fill="#fff"/><circle cx="8.40" cy="1.20" r=".45" fill="#fff"/><circle cx="10.80" cy="1.20" r=".45" fill="#fff"/><circle cx="2.40" cy="3.05" r=".45" fill="#fff"/><circle cx="4.80" cy="3.05" r=".45" fill="#fff"/><circle cx="7.20" cy="3.05" r=".45" fill="#fff"/><circle cx="9.60" cy="3.05" r=".45" fill="#fff"/><circle cx="1.20" cy="4.90" r=".45" fill="#fff"/><circle cx="3.60" cy="4.90" r=".45" fill="#fff"/><circle cx="6.00" cy="4.90" r=".45" fill="#fff"/><circle cx="8.40" cy="4.90" r=".45" fill="#fff"/><circle cx="10.80" cy="4.90" r=".45" fill="#fff"/><circle cx="2.40" cy="6.75" r=".45" fill="#fff"/><circle cx="4.80" cy="6.75" r=".45" fill="#fff"/><circle cx="7.20" cy="6.75" r=".45" fill="#fff"/><circle cx="9.60" cy="6.75" r=".45" fill="#fff"/><circle cx="1.20" cy="8.60" r=".45" fill="#fff"/><circle cx="3.60" cy="8.60" r=".45" fill="#fff"/><circle cx="6.00" cy="8.60" r=".45" fill="#fff"/><circle cx="8.40" cy="8.60" r=".45" fill="#fff"/><circle cx="10.80" cy="8.60" r=".45" fill="#fff"/></svg>';
+const flag=l=>l.id==='en'?US_FLAG:`<span class="flag" style="background:${l.flag}" aria-hidden="true"></span>`;
+
+{const st=[];const so=CONFIG.social;const demo=false;
+ const readers=so.readers||(demo?'5000+':null),rating=so.rating||(demo?'4.9':null);
+ if(readers)st.push([readers,'студентов изучают']);if(rating)st.push([rating,'рейтинг','hl']);
+ st.push(['8','книг опубликовано']);if(st.length<3)st.push(['4','языка']);if(st.length<3)st.push(['A1–C2','в одной книге']);
+ document.getElementById('stats').innerHTML=st.slice(0,3).map(x=>`<div><b class="${x[2]||''}">${x[0]}</b><span>${x[1]}</span></div>`).join('')+(demo?'<p class="demo">Демо-цифры для теста макета — заменить на реальные перед запуском</p>':'');
+ }
+document.getElementById('langChips').innerHTML=LANGS.map(l=>`<a class="chip" href="#${l.id}" data-l="${l.id}">${flag(l)}${l.name}</a>`).join('');
+document.getElementById('sampleLinks').innerHTML=LANGS.map(l=>`<a class="chip" href="${CONFIG.sample[l.id]}" target="_blank" rel="noopener">${flag(l)}${l.name}</a>`).join('');
+function renderCards(){const PR=C(),mainOff=pct(PR.main),accOff=pct(PR.accent);
+document.getElementById('catalog').innerHTML=LANGS.map(l=>`
+<article class="book" id="${l.id}">
+  <div class="cover"><img src="img/${l.id}_main.jpg" alt="Обложка: ${l.name} с нуля до C2" width="600" height="900" ></div>
+  <div>
+    <div class="tag">${flag(l)}Учебник · PDF + EPUB</div>
+    <h3>${l.name} с нуля до C2</h3>
+    <p class="desc">${descOf(l)}</p>${starsOf(l)}
+    <div class="inbox"><b>Что внутри:</b><ul class="incl">${l.incl.map(i=>`<li>${tick}${i}</li>`).join('')}</ul></div>
+    <div class="pbox"><span class="price">${eur(PR.main.now)}</span><s>${eur(PR.main.was)}</s><span class="off">−${mainOff}%</span><span class="sub" style="color:var(--grey);font-size:15px">Экономия ${eur(r2(PR.main.was-PR.main.now))}</span></div>
+    <button class="btn buy1" data-buy="${l.id}">Купить · PDF + EPUB</button>
+    <p class="note">${tick}Книга придёт на почту сразу после оплаты</p>
+  </div>
+</article>`).join('');
+const AFILE={de:'de_de',en:'en_us',es:'es_es',fr:'fr_fr'};
+document.getElementById('accCards').innerHTML=LANGS.map(l=>`
+<div class="acard">
+  <img src="img/${AFILE[l.id]}_accent.jpg" alt="Обложка: ${l.accent}" width="600" height="900" >
+  <h3>${l.accent}</h3><span class="ipa">${l.ipa}</span><p>${l.accDesc}</p>
+  <div class="pbox"><span class="price">${eur(PR.accent.now)}</span><s>${eur(PR.accent.was)}</s><span class="off">−${accOff}%</span><span class="sub" style="color:var(--grey);font-size:14px;flex-basis:100%">Экономия ${eur(r2(PR.accent.was-PR.accent.now))}</span></div>
+  <button class="btn buy1" data-acc="${l.id}">Купить · PDF + EPUB</button>
+  <p style="color:var(--grey);font-size:13px;margin:0">+ учебник языка со скидкой ${PR.upsellOff}% на шаге оплаты</p>
+</div>`).join('');
+document.querySelectorAll('.upoff').forEach(e=>e.textContent=PR.upsellOff);
+const id=location.hash.slice(1);if(LANGS.some(l=>l.id===id))document.getElementById('catalog').prepend(document.getElementById(id));
+document.querySelectorAll('[data-cur]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cur===CUR));
+}
+renderCards();
+document.querySelectorAll('[data-cur]').forEach(b=>b.addEventListener('click',()=>{CUR=b.dataset.cur;try{localStorage.setItem('cur',CUR)}catch(e){}renderCards()}));
+
+const NAME={main:l=>`${l.name} с нуля до C2 — учебник`,acc:l=>`${l.accent} — книга по постановке акцента`};
+const L=id=>LANGS.find(l=>l.id===id);
+document.getElementById('mail').textContent=CONFIG.email;
+{const sl=CONFIG.seller;document.getElementById('req').textContent=[`${sl.status} ${sl.name}`,`ИНН ${sl.inn}`,sl.ogrn?`ОГРНИП ${sl.ogrn}`:'',sl.city].filter(Boolean).join(' · ');document.getElementById('phone').textContent=sl.phone;}
+document.querySelectorAll('[data-legal]').forEach(a=>a.href=CONFIG.legal[a.dataset.legal]);
+
+/* пиксель Meta — включится, когда заполнен pixelId */
+let fbq=()=>{};
+if(CONFIG.pixelId){
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  window.fbq('init',CONFIG.pixelId);window.fbq('track','PageView');fbq=(...a)=>window.fbq(...a);
+}
+
+function payUrl(items){
+  const q=new URLSearchParams(),sku=items.map(i=>i.sku).join('+'),total=r2(items.reduce((a,i)=>a+i.price,0));
+  q.set('do','pay');
+  items.forEach((it,n)=>{q.set(`products[${n}][name]`,it.name);q.set(`products[${n}][price]`,fmt(it.price));q.set(`products[${n}][quantity]`,'1');q.set(`products[${n}][sku]`,it.sku)});
+  q.set('order_id',sku+'-'+Date.now());q.set('currency',CUR);
+  q.set('urlSuccess',CONFIG.successUrl+'?p='+encodeURIComponent(sku)+'&v='+fmt(total)+'&c='+CUR.toUpperCase());q.set('urlReturn',location.href.split('#')[0]);
+  return CONFIG.payform+'?'+q.toString();
+}
+const modal=document.getElementById('modal'),pay=document.getElementById('mPay');
+let cart=[],lastFocus=null;
+const itemsEl=document.getElementById('mItems'),totalEl=document.getElementById('mTotal');
+function render(){
+  itemsEl.innerHTML=cart.map((it,n)=>`<label class="item${it.up?' up':''}"><input type="checkbox" data-n="${n}" ${it.on?'checked':''} ${it.lock?'disabled':''}>
+    <img src="${it.img}" alt="">
+    <span><span class="t">${it.up?'Добавить: ':''}${it.title}${it.up?`<span class="off">−${C().upsellOff}%</span>`:''}</span><span class="d" style="display:block">${it.desc}</span></span>
+    <span class="pr">${eur(it.price)}${it.was?`<s>${eur(it.was)}</s>`:''}</span></label>`).join('');
+  const sel=cart.filter(i=>i.on),total=r2(sel.reduce((a,i)=>a+i.price,0));
+  const was=r2(sel.reduce((a,i)=>a+(i.was||i.price),0));
+  totalEl.textContent=eur(total);document.getElementById('mWas').textContent=was>total?eur(was):'';
+  document.getElementById('mSave').textContent=was>total?`Ты экономишь ${eur(r2(was-total))}`:'';pay.href=payUrl(sel);
+  pay.textContent=`Перейти к оплате · ${eur(total)}`;
+}
+itemsEl.addEventListener('change',e=>{const n=e.target.dataset.n;if(n!==undefined){cart[n].on=e.target.checked;render()}});
+function openCart(items){
+  cart=items;lastFocus=document.activeElement;
+  document.getElementById('mTitle').textContent='Оформление заказа';
+  render();
+  modal.classList.add('open');pay.focus();
+  const sel=cart.filter(i=>i.on);fbq('track','AddToCart',{content_ids:sel.map(i=>i.sku),value:r2(sel.reduce((a,i)=>a+i.price,0)),currency:CUR.toUpperCase()});
+}
+const AF={de:'de_de',en:'en_us',es:'es_es',fr:'fr_fr'};
+function buyMain(id){const l=L(id);openCart([
+  {sku:id+'_main',name:NAME.main(l),title:`${l.name} с нуля до C2`,desc:'Учебник · PDF + EPUB',img:`img/${id}_main.jpg`,price:C().main.now,was:C().main.was,on:true,lock:true},
+  {sku:id+'_accent',name:NAME.acc(l),title:l.accent,desc:'Книга по постановке акцента: звуки, ритм и интонация — чтобы звучать как носитель',img:`img/${AF[id]}_accent.jpg`,price:upPrice(C().accent),was:C().accent.was,on:CONFIG.upsellChecked,up:true}])}
+function buyAcc(id){const l=L(id);openCart([
+  {sku:id+'_accent',name:NAME.acc(l),title:l.accent,desc:'Книга по постановке акцента · PDF + EPUB',img:`img/${AF[id]}_accent.jpg`,price:C().accent.now,was:C().accent.was,on:true,lock:true},
+  {sku:id+'_main',name:NAME.main(l),title:`${l.name} с нуля до C2`,desc:'Учебник: грамматика, лексика и живая речь от A1 до C2',img:`img/${id}_main.jpg`,price:upPrice(C().main),was:C().main.was,on:CONFIG.upsellChecked,up:true}])}
+function closeBuy(){modal.classList.remove('open');lastFocus&&lastFocus.focus()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-buy]');if(b)buyMain(b.dataset.buy);const a=e.target.closest('[data-acc]');if(a)buyAcc(a.dataset.acc)});
+pay.addEventListener('click',()=>{const sel=cart.filter(i=>i.on);fbq('track','InitiateCheckout',{content_ids:sel.map(i=>i.sku),value:r2(sel.reduce((a,i)=>a+i.price,0)),currency:CUR.toUpperCase()});setTimeout(closeBuy,300)});
+document.getElementById('mClose').addEventListener('click',closeBuy);
+modal.addEventListener('click',e=>{if(e.target===modal)closeBuy()});
+modal.addEventListener('keydown',e=>{if(e.key==='Escape')closeBuy()});
+
+/* выбранный язык (из рекламы: ссылка с #de, #en, #es, #fr) поднимается первым */
+function focusLang(){
+  const id=location.hash.slice(1);if(!LANGS.some(l=>l.id===id))return;
+  const cat=document.getElementById('catalog'),el=document.getElementById(id);cat.prepend(el);
+  document.querySelectorAll('#langChips .chip').forEach(c=>c.setAttribute('aria-current',c.dataset.l===id));
+  requestAnimationFrame(()=>el.scrollIntoView({block:'start'}));
+  fbq('track','ViewContent',{content_ids:[id+'_main'],content_category:id});
+}
+focusLang();window.addEventListener('hashchange',focusLang);
+}
+</script>
+</body>
+</html>

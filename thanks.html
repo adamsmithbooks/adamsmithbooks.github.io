@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Спасибо за покупку</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Lora:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:#F8F6F1;color:#1C2533;font:17px/1.6 Inter,system-ui,sans-serif;min-height:100vh;display:grid;place-items:center;padding:24px}
+.card{max-width:560px;width:100%;background:#fff;border:1px solid #DEDAD0;border-radius:16px;padding:clamp(28px,5vw,48px)}
+.ok{width:56px;height:56px;border-radius:50%;background:#2F5487;display:grid;place-items:center;margin-bottom:20px}
+h1{font:500 clamp(34px,6vw,46px)/1.08 Lora,Georgia,serif;margin:0}
+h1 em{color:#2F5487}
+p{color:#59616d;margin:14px 0 0}
+ul{margin:18px 0 0;padding-left:20px;color:#59616d}
+a{color:#2F5487}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;margin-top:26px;border-radius:10px;background:#2F5487;color:#fff;text-decoration:none;font-weight:600}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="ok"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></div>
+  <h1>Спасибо!<br><em>Книга уже летит к тебе</em></h1>
+  <p>Через пару минут на почту, которую ты указал при оплате, придёт письмо со ссылками на PDF и EPUB.</p>
+  <ul>
+    <li>Не видишь письмо — загляни в «Спам» и «Промоакции».</li>
+    <li>Прошло больше 15 минут — напиши на <span id="mail"></span>, пришлём вручную.</li>
+  </ul>
+  <a class="btn" href="index.html">Вернуться к книгам</a>
+</main>
+<script>
+{
+const CONFIG={pixelId:'',email:'adam.smith.books@hotmail.com'};
+document.getElementById('mail').textContent=CONFIG.email;
+/* Purchase отправляется один раз на браузер и только после перехода со страницы оплаты */
+const q=new URLSearchParams(location.search),sku=q.get('p')||'',val=parseFloat(q.get('v'))||0;
+let sent=false;try{sent=localStorage.getItem('purchase_'+sku)==='1'}catch(e){}
+const fromPay=/payform\.ru|prodamus/i.test(document.referrer);
+if(CONFIG.pixelId&&sku&&fromPay&&!sent){
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init',CONFIG.pixelId);fbq('track','PageView');
+  fbq('track','Purchase',{content_ids:[sku],value:val,currency:(q.get('c')||'RUB')});
+  try{localStorage.setItem('purchase_'+sku,'1')}catch(e){}
+}
+}
+</script>
+</body>
+</html>
