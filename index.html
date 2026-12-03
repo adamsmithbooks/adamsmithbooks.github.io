@@ -329,7 +329,7 @@ footer{border-top:1px solid var(--line);padding:40px 0;font-size:15px;color:var(
         <details><summary>Подойдёт, если я начинаю с нуля?</summary><p>Да. Учебник начинается с уровня A1 — с алфавита и первых фраз — и постепенно ведёт до C2.</p></details>
         <details><summary>Чем книга по акценту отличается от учебника?</summary><p>Учебник — это весь язык: грамматика, лексика, упражнения. Книга по акценту — отдельный практикум по звукам, ритму и интонации конкретного акцента: американского, кастильского, хохдойча или парижского.</p></details>
         <details><summary>Как получить скидку на книгу по акценту?</summary><p>Нажми «Купить» у нужного учебника — в окне оформления появится книга по постановке акцента этого языка со скидкой <span class="upoff">70</span>%. Если она не нужна, просто сними галочку.</p></details>
-        <details><summary>Какие способы оплаты?</summary><p>Банковские карты, в том числе выпущенные в Европе. Оплата проходит на защищённой странице платёжного сервиса.</p></details>
+        <details><summary>Какие способы оплаты?</summary><p>Банковские карты Visa и Mastercard. Оплата проходит на защищённой странице платёжного сервиса.</p></details>
         <details><summary>Можно ли вернуть деньги?</summary><p>Условия возврата — в <a href="#" data-legal="refund">политике возврата</a>.</p></details>
       </div>
     </div>
@@ -339,7 +339,7 @@ footer{border-top:1px solid var(--line);padding:40px 0;font-size:15px;color:var(
 <footer>
   <div class="wrap ft">
     <div><b style="color:var(--ink);font-family:Lora,serif;font-size:18px">Адам Смит</b><br>Языковые учебники<br>Email: <span id="mail"></span></div>
-    <div style="max-width:420px"><b style="color:var(--ink)">Оплата и доставка</b><br>Оплата банковской картой через защищённый платёжный сервис. Цены указаны в рублях, при оплате в евро или тенге — по курсу платёжного сервиса. Товар — электронные книги (PDF и EPUB): отправляются на email покупателя сразу после оплаты.<div style="margin-top:12px"><a href="https://agentaos.ai/?ref=badge&m=1cb34b31d9a78879" data-agentaos-badge="1cb34b31d9a78879"><img src="https://app.agentaos.ai/badge/secure-checkout-cards-light.svg" alt="Secure checkout by AgentaOS" width="320" height="36" style="border:0;max-width:100%;height:auto"></a></div></div>
+    <div style="max-width:420px"><b style="color:var(--ink)">Оплата и доставка</b><br>Оплата банковской картой через защищённый платёжный сервис. Цены указаны в евро. Товар — электронные книги (PDF и EPUB): отправляются на email покупателя сразу после оплаты.<div style="margin-top:12px"><a href="https://agentaos.ai/?ref=badge&m=1cb34b31d9a78879" data-agentaos-badge="1cb34b31d9a78879"><img src="https://app.agentaos.ai/badge/secure-checkout-cards-light.svg" alt="Secure checkout by AgentaOS" width="320" height="36" style="border:0;max-width:100%;height:auto"></a></div></div>
     <nav aria-label="Документы"><a href="#" data-legal="offer">Публичная оферта</a><a href="#" data-legal="privacy">Политика конфиденциальности</a><a href="#" data-legal="refund">Политика возврата</a></nav>
   </div>
 </footer>
@@ -360,6 +360,7 @@ footer{border-top:1px solid var(--line);padding:40px 0;font-size:15px;color:var(
 /* ===== НАСТРОЙКИ: заполнить перед запуском ===== */
 const CONFIG={
   payform:'https://YOUR-SHOP.payform.ru/',      // адрес платёжной формы
+  onlyCurrency:'eur',                            // пока AgentaOS: только евро; '' — вернуть переключатель ₽/€/₸
   defaultCurrency:'rub',                         // основная валюта: rub | eur | kzt (параметр currency в ссылке на оплату — сверить с документацией)
   successUrl:'https://adamsmithbooks.github.io/thanks.html',  // страница «Спасибо»
   pixelId:'',                                    // ID пикселя Meta
@@ -398,6 +399,7 @@ const LANGS=[
 ];
 let CUR=(()=>{try{return localStorage.getItem('cur')}catch(e){return null}})()||CONFIG.defaultCurrency;
 if(!CONFIG.prices[CUR])CUR=CONFIG.defaultCurrency;
+if(CONFIG.onlyCurrency){CUR=CONFIG.onlyCurrency;const cs=document.querySelector('.cur');if(cs)cs.style.display='none';}
 const C=()=>CONFIG.prices[CUR];
 const INT=()=>CUR==='rub'||CUR==='kzt';
 const r2=v=>INT()?Math.round(v):Math.round(v*100)/100;
